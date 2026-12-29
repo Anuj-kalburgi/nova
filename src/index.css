@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-base: #0b0c14;
+  --bg-elevated: #111320;
+  --bg-surface-solid: #151829;
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-strong: rgba(255, 255, 255, 0.09);
+  --glass-bg-hover: rgba(255, 255, 255, 0.11);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-strong: rgba(255, 255, 255, 0.2);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.65);
+
+  --text-primary: #f5f6fa;
+  --text-secondary: #b8bdd0;
+  --text-muted: #8f95ad;
+  --text-on-lime: #0c1005;
+  --text-on-violet: #0d0a1a;
+
+  --accent-lime: #d8ff65;
+  --accent-lime-soft: rgba(216, 255, 101, 0.14);
+  --accent-lime-text: #d8ff65;
+  --accent-violet: #9b87ff;
+  --accent-violet-soft: rgba(155, 135, 255, 0.15);
+  --accent-violet-text: #b7a8ff;
+  --accent-cyan: #72e5f2;
+  --accent-cyan-soft: rgba(114, 229, 242, 0.14);
+  --accent-cyan-text: #72e5f2;
+  --accent-coral: #ff8b83;
+  --accent-coral-soft: rgba(255, 139, 131, 0.15);
+  --accent-coral-text: #ff9c95;
+
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --input-border: rgba(255, 255, 255, 0.14);
+  --input-border-focus: #72e5f2;
+  --divider: rgba(255, 255, 255, 0.09);
+
+  --chart-grid: rgba(255, 255, 255, 0.07);
+  --chart-axis: #9aa0b8;
+  --heatmap-empty: rgba(255, 255, 255, 0.06);
+
+  --modal-backdrop: rgba(6, 7, 13, 0.72);
+  --nav-bg: rgba(17, 19, 32, 0.78);
+
+  --noise-opacity: 0.032;
+  --blur-amount: 22px;
+  --base-font-size: 16px;
+  --radius-card: 24px;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-base: #f5f4fb;
+  --bg-elevated: #eceaf7;
+  --bg-surface-solid: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-bg-hover: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(34, 30, 68, 0.11);
+  --glass-border-strong: rgba(34, 30, 68, 0.2);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --glass-shadow: 0 20px 44px -26px rgba(45, 38, 92, 0.18);
+
+  --text-primary: #161726;
+  --text-secondary: #43465e;
+  --text-muted: #5d617b;
+  --text-on-lime: #121c03;
+  --text-on-violet: #ffffff;
+
+  --accent-lime: #5a8d00;
+  --accent-lime-soft: rgba(114, 168, 0, 0.14);
+  --accent-lime-text: #3f6600;
+  --accent-violet: #5f45dc;
+  --accent-violet-soft: rgba(95, 69, 220, 0.12);
+  --accent-violet-text: #4d35c4;
+  --accent-cyan: #0b7b8f;
+  --accent-cyan-soft: rgba(11, 123, 143, 0.12);
+  --accent-cyan-text: #086173;
+  --accent-coral: #c43f38;
+  --accent-coral-soft: rgba(196, 63, 56, 0.12);
+  --accent-coral-text: #a52d27;
+
+  --input-bg: rgba(255, 255, 255, 0.86);
+  --input-border: rgba(34, 30, 68, 0.16);
+  --input-border-focus: #5f45dc;
+  --divider: rgba(34, 30, 68, 0.09);
+
+  --chart-grid: rgba(34, 30, 68, 0.08);
+  --chart-axis: #525670;
+  --heatmap-empty: rgba(34, 30, 68, 0.07);
+
+  --modal-backdrop: rgba(24, 24, 44, 0.42);
+  --nav-bg: rgba(255, 255, 255, 0.84);
+
+  --noise-opacity: 0.018;
+  --blur-amount: 18px;
+  color-scheme: light;
+}
+
+/* Comfort Mode: accessible larger type, higher opacity, clearer contrast, calmer visuals */
+[data-comfort="true"] {
+  --base-font-size: 18px;
+  --noise-opacity: 0;
+}
+
+[data-theme="dark"][data-comfort="true"] {
+  --glass-bg: rgba(21, 24, 41, 0.94);
+  --glass-bg-strong: rgba(27, 31, 52, 0.97);
+  --glass-border: rgba(255, 255, 255, 0.24);
+  --glass-border-strong: rgba(255, 255, 255, 0.34);
+  --text-secondary: #d4d8e8;
+  --text-muted: #b0b6ce;
+  --nav-bg: rgba(17, 19, 32, 0.96);
+}
+
+[data-theme="light"][data-comfort="true"] {
+  --glass-bg: rgba(255, 255, 255, 0.96);
+  --glass-bg-strong: rgba(255, 255, 255, 1);
+  --glass-border: rgba(34, 30, 68, 0.24);
+  --glass-border-strong: rgba(34, 30, 68, 0.36);
+  --text-secondary: #2d3047;
+  --text-muted: #454964;
+  --nav-bg: rgba(255, 255, 255, 0.98);
+}
+
+@layer base {
+  html {
+    font-size: var(--base-font-size);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--accent-cyan);
+    outline-offset: 2px;
+  }
+
+  [data-theme="light"] :focus-visible {
+    outline-color: var(--accent-violet);
+  }
+}
+
+/* Subtle organic grain overlay (pure SVG data URI, zero external fetches) */
+.nova-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+@layer components {
+  /* Frosted liquid glass surface with solid fallback */
+  .nova-glass {
+    background-color: var(--bg-surface-solid);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+    border-radius: var(--radius-card);
+  }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .nova-glass {
+      background-color: var(--glass-bg);
+      backdrop-filter: blur(var(--blur-amount)) saturate(140%);
+      -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(140%);
+    }
+  }
+
+  .nova-glass-strong {
+    background-color: var(--bg-surface-solid);
+    border: 1px solid var(--glass-border-strong);
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+    border-radius: var(--radius-card);
+  }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .nova-glass-strong {
+      background-color: var(--glass-bg-strong);
+      backdrop-filter: blur(calc(var(--blur-amount) + 6px)) saturate(150%);
+      -webkit-backdrop-filter: blur(calc(var(--blur-amount) + 6px)) saturate(150%);
+    }
+  }
+
+  .nova-nav-glass {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight), 0 18px 40px -20px rgba(0, 0, 0, 0.5);
+  }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .nova-nav-glass {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+  }
+
+  .nova-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.95rem;
+    border-radius: 14px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-primary);
+    font-size: 0.975rem;
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .nova-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .nova-input:focus {
+    outline: none;
+    border-color: var(--input-border-focus);
+    box-shadow: 0 0 0 3px var(--accent-cyan-soft);
+  }
+
+  [data-theme="light"] .nova-input:focus {
+    box-shadow: 0 0 0 3px var(--accent-violet-soft);
+  }
+
+  .nova-select option {
+    background-color: var(--bg-surface-solid);
+    color: var(--text-primary);
+  }
+
+  .nova-btn-primary-lime {
+    min-height: 48px;
+    padding: 0.72rem 1.3rem;
+    border-radius: 16px;
+    font-weight: 700;
+    color: var(--text-on-lime);
+    background-color: var(--accent-lime);
+    border: 1px solid transparent;
+    transition: transform 150ms ease, filter 150ms ease, box-shadow 180ms ease;
+    cursor: pointer;
+  }
+
+  [data-theme="light"] .nova-btn-primary-lime {
+    color: #ffffff;
+  }
+
+  .nova-btn-primary-lime:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .nova-btn-primary-lime:active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .nova-btn-primary-lime:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .nova-btn-primary-violet {
+    min-height: 48px;
+    padding: 0.72rem 1.3rem;
+    border-radius: 16px;
+    font-weight: 700;
+    color: var(--text-on-violet);
+    background-color: var(--accent-violet);
+    border: 1px solid transparent;
+    transition: transform 150ms ease, filter 150ms ease, box-shadow 180ms ease;
+    cursor: pointer;
+  }
+
+  .nova-btn-primary-violet:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .nova-btn-primary-violet:active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .nova-btn-primary-violet:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .nova-btn-secondary {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    border-radius: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    background-color: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+    cursor: pointer;
+  }
+
+  .nova-btn-secondary:hover:not(:disabled) {
+    background-color: var(--glass-bg-hover);
+    border-color: var(--glass-border-strong);
+  }
+
+  .nova-btn-danger {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    border-radius: 14px;
+    font-weight: 700;
+    color: #1f0605;
+    background-color: var(--accent-coral);
+    border: 1px solid transparent;
+    transition: filter 150ms ease, transform 150ms ease;
+    cursor: pointer;
+  }
+
+  [data-theme="light"] .nova-btn-danger {
+    color: #ffffff;
+  }
+
+  .nova-btn-danger:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+}
+
+/* Tabular figures for aligned financial numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible Comfort Mode button sizing */
+[data-comfort="true"] .nova-btn-primary-lime,
+[data-comfort="true"] .nova-btn-primary-violet,
+[data-comfort="true"] .nova-btn-secondary,
+[data-comfort="true"] .nova-btn-danger,
+[data-comfort="true"] .nova-input {
+  min-height: 54px;
+}
+
+/* Subtle aurora background glow animations */
+@keyframes novaDriftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.05);
+  }
+}
+
+.nova-orb-drift {
+  animation: novaDriftSlow 18s ease-in-out infinite;
+}
+
+[data-comfort="true"] .nova-orb-drift {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border-strong);
+  border-radius: 999px;
+}
